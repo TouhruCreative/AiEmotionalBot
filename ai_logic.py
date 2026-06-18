@@ -44,24 +44,7 @@ async def get_ai_response(INPUT_USER, USER_ID):
         clear_context()
         print("История очищена.")
         return
-    
     add_to_context(USER_ID, "USER", INPUT_USER)
-
-    # _mb_to_delete_tasks = ask_ai(get_prompt_template("AskAiForDeleteTasks.txt").format(
-    #     list_tasks=get_all_tasks(),
-    #     user_context=read_context(USER_ID),
-    # ) )
-    # if not("Нет" in  _mb_to_delete_tasks): 
-    #     delete_tasks(_mb_to_delete_tasks)
-    
-    # _task = ask_ai(get_prompt_template("UpdateUsersTasks.txt").format(
-    #     input_user_message=INPUT_USER,
-    #     list_tasks=get_all_tasks(),
-    # ) )
-    # if not('Пробел' in _task):
-    #     add_task(_task)
-
-    # Ответ ИИ пользователю
     answer = ask_ai(get_prompt_template("MainPromptForMesseging.txt").format(
         input_user_message=INPUT_USER,
         user_context=read_context(USER_ID),
